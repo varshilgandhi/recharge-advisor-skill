@@ -1,0 +1,11 @@
+[
+ {"price":1849,"days":365,"note":"voice+SMS only"},
+ {"price":2249,"days":365,"data_gb_total":30},
+ {"price":469,"days":84,"note":"voice+SMS only"},
+ {"price":489,"days":77,"data_gb_total":6},
+ {"price":548,"days":84,"data_gb_total":7},
+ {"price":185,"days":28,"note":"voice+SMS only"},
+ {"price":199,"days":28,"data_gb_total":2},
+ {"price":299,"days":28,"data_gb_per_day":1},
+ {"price":449,"days":28,"unlimited_data":true}
+]
