@@ -37,12 +37,13 @@ Then in Claude Code: *"My mom's Airtel recharge is over, what's the best plan?"*
 python3 skill/recharge-advisor/compare.py examples/airtel-gujarat-2026-12-02.json --need-gb-month 1
 ```
 
-`examples/` holds the Airtel Gujarat prices read on 2 Dec 2026. Prices change, so the skill always
+`examples/` holds Airtel (Gujarat) and Jio prices read on 2 Dec 2026. Jio has no yearly small-data plan, so its example compares a voice-only plan plus data packs. Prices change, so the skill always
 re-reads them live.
 
 ## Known limits
 
 - BSNL's portal didn't load in testing, so BSNL plans come from a search on bsnl.co.in and are marked unverified.
+- Whether data packs work on a voice-only plan isn't always on the operator's page. The skill says so and asks you to check in the operator's app.
 - India only for now.
 
 MIT licensed.

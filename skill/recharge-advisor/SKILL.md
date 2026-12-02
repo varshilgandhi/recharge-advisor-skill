@@ -50,8 +50,8 @@ in order: the `web-fetch` agent on the same URL, then WebSearch (mode `extended`
 | Operator | Official page (checked working 2026-12-02) | State selector |
 |---|---|---|
 | Airtel | `https://www.airtel.in/recharge-online` | "Showing plans for" box at the top right, defaults to Delhi |
-| Jio | `https://www.jio.com/selfcare/plans/mobility/prepaid-plans-home/` then "View all plans" | Jio prices are national; tabs include "TRAI Mandated Packs" and "Annual and long term plans" |
-| Vi | `https://www.myvi.in/prepaid/online-mobile-recharge` | Location pin at the top right, defaults to Maharashtra & Goa |
+| Jio | `https://www.jio.com/selfcare/plans/mobility/prepaid-plans-list/` | Jio prices are national (no state selector). Click each category tab: "TRAI Mandated Packs", "Annual and long term plans", "Value" (open "Affordable Packs"), "Data Packs". "More info" on a plan shows validity, voice and SMS |
+| Vi | `https://www.myvi.in/prepaid/online-mobile-recharge` | Location pin at the top right, defaults to Maharashtra & Goa. Click it, pick the state, press Proceed, and check the pin shows it. Read the "TRAI-mandated packs" tab. The "365 Days" chip lists every yearly plan, including small-data ones (Gujarat 2026-12-02: ₹2,249 / 30 GB) |
 | BSNL | Search `BSNL prepaid plans <state> site:bsnl.co.in`. `portal.bsnl.in` did not load in testing | Plans differ by state |
 
 How to read it:
@@ -83,6 +83,13 @@ Rules of thumb (check them against the live list, don't assume):
 - **Normal/heavy with no WiFi at home:** compare the 1.5 / 2 GB-a-day plans on cost per year. Mention
   unlimited 5G only if the phone is 5G.
 - **Data top-ups** (₹22 / 1 GB / 1 day and similar) only work while a main plan is active.
+- **No yearly small-data plan?** (Jio on 2026-12-02 had only the ₹3,599 and ₹3,999 yearly plans.) Also
+  compare **voice-only base + data packs when needed**, using `addon_per_year` / `addon_gb_month` in
+  the JSON. Jio ₹1,748/336 days + ₹19 packs ≈ ₹2,127/yr, versus ₹189 every 28 days ≈ ₹2,464/yr. The
+  official page may not say whether packs work on a voice-only plan. If it doesn't, say so, and have
+  the user check their operator's app: it lists the packs allowed on their number. Give the safe plan as
+  the fallback.
+- Jio's "Calendar Month" validity counts as 30 days in the script.
 - Long plans lock in today's price if the operator raises prices during the year.
 - "1 Month" and "28 Days" are different: 28-day plans need 13 recharges a year.
 
